@@ -1,0 +1,241 @@
+/* ===== ملف CSS واحد مشترك لكل الصفحات ===== */
+
+/* 1) المتغيرات: الألوان والخطوط نغيّرها من مكان واحد */
+:root {
+  --lapis: #173a6b;      /* الأزرق الغامق (لون بابل) */
+  --gold: #f4c542;       /* الذهبي */
+  --paper: #f4f6fa;      /* خلفية الصفحة */
+  --ink: #1b1f27;        /* لون النص */
+  --white: #ffffff;
+  --brick: #8c2f1b;      /* لون الأخطاء */
+  --font: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+/* 2) إعدادات عامة */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.8;
+}
+
+/* الصور مرنة: ما تطلع بره الشاشة أبداً */
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--lapis); }
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* 3) الهيدر والتنقل */
+.site-header {
+  background: var(--lapis);
+  color: var(--white);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.brand img { width: 44px; height: 44px; }
+
+.menu-toggle {
+  background: var(--gold);
+  color: var(--ink);
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.main-nav { width: 100%; display: none; }
+.main-nav.open { display: block; }
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  display: block;
+  padding: 10px 8px;
+  color: var(--white);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--gold);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* 4) قسم الـ hero */
+.hero {
+  background: var(--white);
+  padding-block: 32px;
+}
+
+.hero-inner {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+
+h1 { font-size: 1.8rem; line-height: 1.4; margin: 0 0 12px; color: var(--lapis); }
+h2 { font-size: 1.4rem; color: var(--lapis); margin-top: 0; }
+
+.btn {
+  display: inline-block;
+  background: var(--lapis);
+  color: var(--white);
+  padding: 10px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover { background: #0f2a4f; }
+
+/* 5) الأقسام */
+.section { padding-block: 32px; }
+
+.cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.card {
+  background: var(--white);
+  border-inline-start: 6px solid var(--gold);
+  padding: 16px 20px;
+  border-radius: 6px;
+}
+
+.card h3 { margin: 0 0 6px; color: var(--lapis); }
+.card p { margin: 0; }
+
+/* 6) صفحة About */
+.about-grid { display: grid; gap: 24px; align-items: start; }
+
+.values { padding-inline-start: 20px; }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+
+th, td {
+  border: 1px solid #b8c4d6;
+  padding: 10px;
+  text-align: start;
+}
+
+th { background: var(--lapis); color: var(--white); }
+
+/* 7) صفحة Contact والنموذج */
+.contact-grid { display: grid; gap: 24px; }
+
+.form-box, .info-box {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.field { margin-bottom: 16px; }
+
+label { display: block; font-weight: 700; margin-bottom: 4px; }
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  border: 2px solid #6b7b93;
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+input.invalid, textarea.invalid { border-color: var(--brick); }
+
+.error { color: var(--brick); font-size: 0.9rem; margin: 4px 0 0; min-height: 1.2em; }
+
+.success {
+  background: #e3f3e6;
+  color: #14501f;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-top: 12px;
+}
+
+.hidden { display: none; }
+
+/* 8) الفوتر */
+.site-footer {
+  background: var(--lapis);
+  color: var(--white);
+  padding-block: 20px;
+  margin-top: 24px;
+}
+
+.site-footer a { color: var(--gold); }
+.site-footer p { margin: 4px 0; }
+
+/* ===== Media Queries (التصميم المتجاوب) ===== */
+
+/* تابلت وأكبر */
+@media (min-width: 768px) {
+  .menu-toggle { display: none; }
+
+  .main-nav { display: block; width: auto; }
+  .main-nav ul { display: flex; gap: 8px; }
+  .main-nav a { border-bottom: 0; padding: 8px 14px; }
+
+  .hero-inner { grid-template-columns: 1fr 1fr; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 3fr 2fr; }
+}
+
+/* ديسكتوب 1200px */
+@media (min-width: 1100px) {
+  h1 { font-size: 2.4rem; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}

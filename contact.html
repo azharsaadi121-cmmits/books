@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>اتصل بنا | مكتبة الذكريات</title>
+  <meta name="description" content="تواصل مع مكتبة الذكريات في الحلة.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="شعار مكتبة الذكريات: كتاب مفتوح">
+        <span>مكتبة الذكريات</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">القائمة</button>
+      <nav class="main-nav" id="main-nav" aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="contact.html" aria-current="page">اتصل بنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>اتصل بنا</h1>
+        <div class="contact-grid">
+
+          <div class="form-box">
+            <h2>أرسل رسالة</h2>
+            <form id="contact-form" novalidate>
+              <div class="field">
+                <label for="name">الاسم</label>
+                <input type="text" id="name" name="name" autocomplete="name">
+                <p class="error" id="name-error"></p>
+              </div>
+              <div class="field">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" name="email" autocomplete="email">
+                <p class="error" id="email-error"></p>
+              </div>
+              <div class="field">
+                <label for="subject">الموضوع</label>
+                <input type="text" id="subject" name="subject">
+                <p class="error" id="subject-error"></p>
+              </div>
+              <div class="field">
+                <label for="message">الرسالة</label>
+                <textarea id="message" name="message" rows="5"></textarea>
+                <p class="error" id="message-error"></p>
+              </div>
+              <button class="btn" type="submit">إرسال</button>
+              <p class="success hidden" id="form-success" role="status">تم استلام رسالتك، شكراً لك.</p>
+            </form>
+          </div>
+
+          <aside class="info-box">
+            <h2>معلومات التواصل</h2>
+            <p><strong>العنوان:</strong> الحلة - القاضية - مقابل المستوصف الصحي - بداية شارع التربية</p>
+            <p><strong>الهاتف:</strong> <a href="tel:+9647XXXXXXXXX">07XX XXX XXXX</a></p>
+            <p><strong>فيسبوك:</strong> <a href="https://www.facebook.com/Aldhikrayat92/">مكتبة الذكريات</a></p>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>مكتبة الذكريات - الحلة - القاضية - مقابل المستوصف الصحي - بداية شارع التربية</p>
+      <p><a href="https://www.facebook.com/Aldhikrayat92/">صفحتنا على فيسبوك</a></p>
+      <p>جميع الحقوق محفوظة - مشروع دراسي</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
